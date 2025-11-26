@@ -1,0 +1,12 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h2>Profile</h2>
+<div class="card">
+    <div class="card-body">
+        <p><strong>Username:</strong> {{ user_obj.username }}</p>
+        <p><strong>Email:</strong> {{ user_obj.email|default:"Not set" }}</p>
+        <p><strong>Total Orders:</strong> {{ orders_count }}</p>
+        <p><strong>Total Spent:</strong> ₹{{ total_spent }}</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<div class="card shadow p-4">
+  <h3 class="fw-bold text-center text-success mb-3">Order Successful</h3>
+
+  <hr>
+
+  <p><strong>Order ID:</strong> #{{ order.id }}</p>
+  <p><strong>Date:</strong> {{ order.created_at }}</p>
+  <p><strong>Payment:</strong> {{ order.get_payment_method_display }}</p>
+
+  {% if order.upi_id %}
+  <p><strong>UPI Paid From:</strong> {{ order.upi_id }}</p>
+  {% endif %}
+
+  <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+
+  <hr>
+
+  <h5>Items</h5>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in order.items.all %}
+      <tr>
+        <td>{{ i.product.name }}</td>
+        <td>{{ i.quantity }}</td>
+        <td>₹{{ i.price }}</td>
+        <td>₹{{ i.subtotal }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4 class="text-end mt-3">Total: <strong>₹{{ order.total_amount }}</strong></h4>
+
+  <hr>
+
+  <p><strong>Shipping Address:</strong><br>
+    {{ order.shipping_address }}
+  </p>
+
+  <div class="text-center">
+    <a href="{% url 'product_list' %}" class="btn btn-primary">Continue Shopping</a>
+  </div>
+</div>
+
+{% endblock %}

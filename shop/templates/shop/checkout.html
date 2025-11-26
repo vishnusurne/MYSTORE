@@ -1,0 +1,119 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Checkout</h2>
+
+<div class="row">
+
+    <!-- LEFT: Order Summary -->
+    <div class="col-md-7">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header bg-dark text-white">
+                Order Summary
+            </div>
+
+            <ul class="list-group list-group-flush">
+                {% for item in items %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ item.product.name }}</strong><br>
+                        <small class="text-muted">{{ item.quantity }} × ₹{{ item.product.price }}</small>
+                    </div>
+                    <span class="fw-bold">₹{{ item.subtotal }}</span>
+                </li>
+                {% endfor %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <strong>Total</strong>
+                    <strong>₹{{ total }}</strong>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- RIGHT: Payment + Address -->
+    <div class="col-md-5">
+        <div class="card shadow-sm p-3">
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- Address -->
+                <div class="mb-3">
+                    <label class="fw-bold">Shipping Address</label>
+                    {{ form.shipping_address }}
+                </div>
+
+                <!-- Payment Select -->
+                <div class="mb-3">
+                    <label class="fw-bold">Payment Method</label>
+                    {{ form.payment_method }}
+                    <small class="text-muted">COD allowed only when order ≥ ₹10000</small>
+                </div>
+
+                <!-- UPI Field -->
+                <div id="upi-box" class="mb-3" style="display:none;">
+                    <label class="fw-bold">UPI ID</label>
+                    {{ form.upi_id }}
+                    <small class="text-muted small">Example: yourname@upi</small>
+                </div>
+
+                <!-- Card Fields -->
+                <div id="card-box" class="mb-3" style="display:none;">
+                    <label class="fw-bold">Card Number</label>
+                    {{ form.card_number }}
+
+                    <div class="row mt-2">
+                        <div class="col-6">
+                            <label>Expiry (MM/YY)</label>
+                            {{ form.card_expiry }}
+                        </div>
+                        <div class="col-6">
+                            <label>CVV</label>
+                            {{ form.card_cvv }}
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 py-2">
+                    Confirm Order
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Dynamically toggle fields -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const select = document.querySelector('[name="payment_method"]');
+    const upiBox = document.getElementById("upi-box");
+    const cardBox = document.getElementById("card-box");
+
+    function toggleFields() {
+        if (select.value === "UPI") {
+            upiBox.style.display = "block";
+            cardBox.style.display = "none";
+        } else if (select.value === "CARD") {
+            cardBox.style.display = "block";
+            upiBox.style.display = "none";
+        } else {
+            upiBox.style.display = "none";
+            cardBox.style.display = "none";
+        }
+    }
+
+    toggleFields();
+    select.addEventListener("change", toggleFields);
+});
+</script>
+{% if cod_allowed %}
+    <small class="text-success">
+        ✓ Cash on Delivery is available for this order.
+    </small>
+{% else %}
+    <small class="text-danger">
+        ✗ COD is available only on orders of ₹10,000 or above.
+    </small>
+{% endif %}
+
+
+{% endblock %}

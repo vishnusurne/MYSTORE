@@ -1,0 +1,50 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow p-4">
+
+      <h3 class="fw-bold text-center">Login</h3>
+      <hr>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input
+            type="text"
+            name="username"
+            class="form-control"
+            placeholder="Enter username"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter password"
+            required
+          >
+        </div>
+
+        <button class="btn btn-dark w-100" type="submit">
+          Login
+        </button>
+
+      </form>
+
+      <div class="text-center mt-3">
+        <a href="{% url 'register' %}">New user? Register here</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}
